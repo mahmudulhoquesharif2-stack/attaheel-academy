@@ -2,6 +2,10 @@ import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/lib/db'
 import { authenticate } from '@/lib/middleware'
 
+/**
+ * Get current authenticated user
+ * Supports both Bearer token and httpOnly cookie authentication
+ */
 export async function GET(request: NextRequest) {
   try {
     const authResult = authenticate(request)

@@ -51,15 +51,30 @@ export function verifyToken(token: string): TokenPayload | null {
   }
 }
 
+/**
+ * Creates a Set-Cookie header value for the authentication token.
+ * Uses HttpOnly, Secure (in production), SameSite=Lax
+ */
 export function createAuthCookie(token: string, isSecure = false): string {
   const maxAge = AUTH_COOKIE_MAX_AGE_SECONDS
-  // HttpOnly, Path=/, SameSite=Lax
-  let cookie = `${AUTH_COOKIE_NAME}=${token}; Path=/; HttpOnly; Max-Age=${maxAge}; SameSite=Lax;`
-  if (isSecure) cookie += ' Secure;'
+  let cookie = `${AUTH_COOKIE_NAME}=${token}; Path=/; HttpOnly; Max-Age=${maxAge}; SameSite=Lax`
+  if (isSecure) {
+    cookie += '; Secure'
+  }
   return cookie
 }
 
-// Helper to extract and verify token from a NextRequest (App Router)
+/**
+ * Creates a Set-Cookie header to clear the authentication token
+ */
+export function createLogoutCookie(): string {
+  return `${AUTH_COOKIE_NAME}=; Path=/; HttpOnly; Max-Age=0; SameSite=Lax`
+}
+
+/**
+ * Helper to extract and verify token from a NextRequest (App Router)
+ * Tries both Authorization header and cookie
+ */
 export async function getUserFromRequest(request: NextRequest) {
   try {
     // Try Authorization header first
