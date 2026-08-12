@@ -3,7 +3,7 @@ import bcrypt from 'bcryptjs'
 import { NextRequest } from 'next/server'
 import { db } from './db'
 
-const JWT_SECRET = process.env.JWT_SECRET ?? undefined
+const JWT_SECRET = process.env.JWT_SECRET
 const JWT_EXPIRES_IN = '7d'
 export const AUTH_COOKIE_NAME = 'attaheel_token'
 export const AUTH_COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 7 // 7 days
@@ -53,9 +53,10 @@ export function verifyToken(token: string): TokenPayload | null {
 
 export function createAuthCookie(token: string, isSecure = false): string {
   const maxAge = AUTH_COOKIE_MAX_AGE_SECONDS
-  const secureFlag = isSecure ? 'Secure; ' : ''
   // HttpOnly, Path=/, SameSite=Lax
-  return `${AUTH_COOKIE_NAME}=${token}; Path=/; HttpOnly; Max-Age=${maxAge}; SameSite=Lax; ${secureFlag}HttpOnly`
+  let cookie = `${AUTH_COOKIE_NAME}=${token}; Path=/; HttpOnly; Max-Age=${maxAge}; SameSite=Lax;`
+  if (isSecure) cookie += ' Secure;'
+  return cookie
 }
 
 // Helper to extract and verify token from a NextRequest (App Router)
@@ -70,7 +71,6 @@ export async function getUserFromRequest(request: NextRequest) {
 
     // Then try cookie
     if (!token) {
-      // NextRequest.cookies.get returns a CookieValue | undefined in edge runtime
       const cookieToken = request.cookies.get(AUTH_COOKIE_NAME)
       if (cookieToken) token = cookieToken.value
     }
