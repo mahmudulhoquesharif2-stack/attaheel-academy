@@ -1,9 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/lib/db'
-import { hashPassword, generateToken } from '@/lib/auth'
+import { hashPassword, generateToken, createAuthCookie } from '@/lib/auth'
 import nodemailer from 'nodemailer'
 
-// Email transporter for admin notifications
+/**
+ * Send admin notification email when a new student registers
+ * Non-blocking to avoid slowing down registration
+ */
 async function sendAdminNotification(data: {
   name: string
   email: string
@@ -167,7 +170,7 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // Hash password
+    // Hash password with bcryptjs
     const hashedPassword = await hashPassword(password)
 
     // Create user with all fields
@@ -208,7 +211,11 @@ export async function POST(request: NextRequest) {
       console.error('Admin notification error:', err)
     })
 
-    return NextResponse.json(
+    // Create response with httpOnly cookie
+    const isProduction = process.env.NODE_ENV === 'production'
+    const cookieHeader = createAuthCookie(token, isProduction)
+
+    const response = NextResponse.json(
       {
         token,
         user: {
@@ -230,6 +237,11 @@ export async function POST(request: NextRequest) {
       },
       { status: 201 }
     )
+
+    // Set httpOnly cookie
+    response.headers.set('Set-Cookie', cookieHeader)
+
+    return response
   } catch (error) {
     console.error('Registration error:', error)
     return NextResponse.json(
