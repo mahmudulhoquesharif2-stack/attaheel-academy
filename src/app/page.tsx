@@ -59,11 +59,11 @@ export default function Home() {
       if (isAuthenticated && user) {
         if (user.role === 'instructor') {
           setView('instructor-dashboard')
-        } else if (user.paymentStatus === 'approved') {
+        } else {
+          // Approved students see their dashboard. Everyone else lands on the
+          // payment page, so they can find it again after leaving for bKash
           setView('student-dashboard')
         }
-        // Unpaid students keep their current view, so submitting a payment
-        // leaves the confirmation screen (and WhatsApp button) on screen
       } else {
         setView('landing')
       }
