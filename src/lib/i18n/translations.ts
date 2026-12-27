@@ -395,7 +395,7 @@ const en: TranslationStrings = {
     secureTitle: 'Direct Merchant Payment Terminal',
     verifiedNumbers: 'Verified Payment Numbers',
     sendMoney: 'Send Money',
-    personal: 'bKash / Nagad Personal',
+    personal: 'bKash Personal',
   },
   footer: {
     brandDesc: 'A premium Islamic education platform where Arabic is taught through the combination of modern technology and traditional knowledge.',
@@ -631,7 +631,7 @@ const bn: TranslationStrings = {
     secureTitle: 'Direct Merchant Payment Terminal',
     verifiedNumbers: 'Verified Payment Numbers',
     sendMoney: 'Send Money করুন',
-    personal: 'বিকাশ / নগদ Personal',
+    personal: 'বিকাশ Personal',
   },
   footer: {
     brandDesc: 'একটি প্রিমিয়াম ইসলামিক শিক্ষা প্ল্যাটফর্ম, যেখানে আধুনিক প্রযুক্তি ও ঐতিহ্যবাহী জ্ঞানের সমন্বয়ে আরবি শেখানো হয়।',
@@ -867,7 +867,7 @@ const ar: TranslationStrings = {
     secureTitle: 'محطة دفع التاجر المباشر',
     verifiedNumbers: 'أرقام الدفع المعتمدة',
     sendMoney: 'أرسل المال',
-    personal: 'بيكاش / ناجاد شخصي',
+    personal: 'بيكاش شخصي',
   },
   footer: {
     brandDesc: 'منصة تعليمية إسلامية متميزة حيث تُدرس العربية من خلال الجمع بين التكنولوجيا الحديثة والمعرفة التقليدية.',

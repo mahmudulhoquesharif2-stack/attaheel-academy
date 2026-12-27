@@ -14,15 +14,16 @@ export async function POST(request: NextRequest) {
     }
 
     const body = await request.json()
-    const { transactionId, paymentMethod, plan } = body
+    const { transactionId, plan } = body
+    const paymentMethod = 'bkash'
 
     // The fee comes from the server, never from the browser
     const selectedPlan = plan === 'madrasha' ? 'madrasha' : 'general'
     const amount = selectedPlan === 'madrasha' ? '3900' : '5300'
 
-    if (!transactionId || !paymentMethod) {
+    if (!transactionId) {
       return NextResponse.json(
-        { error: 'Transaction ID and payment method are required' },
+        { error: 'Transaction ID is required' },
         { status: 400 }
       )
     }

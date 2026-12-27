@@ -61,11 +61,9 @@ export default function Home() {
           setView('instructor-dashboard')
         } else if (user.paymentStatus === 'approved') {
           setView('student-dashboard')
-        } else {
-          // Student with pending/rejected/none payment stays on landing
-          // They'll see the pending page overlay
-          setView('landing')
         }
+        // Unpaid students keep their current view, so submitting a payment
+        // leaves the confirmation screen (and WhatsApp button) on screen
       } else {
         setView('landing')
       }

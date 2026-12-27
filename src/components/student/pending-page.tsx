@@ -14,7 +14,8 @@ import {
   X,
 } from 'lucide-react'
 
-type PaymentMethod = 'bkash' | 'nagad' | 'rocket'
+const BKASH_NUMBER = '01310787139'
+const WHATSAPP_NUMBER = '8801310787139'
 const COURSE_FEES = { madrasha: '3900', general: '5300' } as const
 type Plan = 'madrasha' | 'general'
 
@@ -25,7 +26,6 @@ export function PendingPage() {
   const paymentStatus = user?.paymentStatus || 'none'
 
   const [transactionId, setTransactionId] = useState('')
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('bkash')
   const [plan, setPlan] = useState<Plan>('general')
   // Display only: the server sets the real amount from the plan
   const amount = COURSE_FEES[plan]
@@ -51,7 +51,7 @@ export function PendingPage() {
         },
         body: JSON.stringify({
           transactionId: transactionId.trim(),
-          paymentMethod,
+          paymentMethod: 'bkash',
           plan,
         }),
       })
@@ -73,6 +73,26 @@ export function PendingPage() {
       setLoading(false)
     }
   }
+
+  // Message the student can send on WhatsApp. It does not confirm a payment:
+  // the instructor still checks the TrxID in the bKash app.
+  const trx = transactionId.trim()
+  const message = [
+    'আসসালামু আলাইকুম। আমি At Taheel Academy-তে ভর্তি হতে চাই।',
+    `নাম: ${user?.name ?? ''}`,
+    `ইমেইল: ${user?.email ?? ''}`,
+    ...(trx ? [`bKash TrxID: ${trx}`, `টাকা: ${amount}`] : []),
+  ].join('\n')
+  const whatsappLink = (
+    <a
+      href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="mt-4 flex items-center justify-center w-full min-h-[44px] rounded-xl border border-[#00e6a6]/40 text-[#00e6a6] text-sm font-bold font-['Hind_Siliguri']"
+    >
+      {locale === 'ar' ? 'راسلنا على واتساب' : locale === 'en' ? 'Message us on WhatsApp' : 'WhatsApp-এ মেসেজ দিন'}
+    </a>
+  )
 
   const handleGoHome = () => {
     setView('landing')
@@ -101,6 +121,7 @@ export function PendingPage() {
           <div className="bg-[#fbbf24]/5 border border-[#fbbf24]/20 rounded-xl px-4 py-3 text-[#fbbf24] text-sm font-['Hind_Siliguri']">
             ⏳ {t.student.paymentPendingWait}
           </div>
+          {whatsappLink}
           <button
             onClick={handleGoHome}
             className="mt-6 inline-flex items-center gap-2 text-[#94a3b8] hover:text-white text-sm transition-colors font-['Hind_Siliguri'] min-h-[44px]"
@@ -137,8 +158,6 @@ export function PendingPage() {
             transactionId={transactionId}
             setTransactionId={setTransactionId}
             amount={amount}
-            paymentMethod={paymentMethod}
-            setPaymentMethod={setPaymentMethod}
             plan={plan}
             setPlan={setPlan}
             loading={loading}
@@ -148,6 +167,7 @@ export function PendingPage() {
             t={t}
             locale={locale}
           />
+          {whatsappLink}
         </div>
       </div>
     )
@@ -178,8 +198,6 @@ export function PendingPage() {
               transactionId={transactionId}
               setTransactionId={setTransactionId}
               amount={amount}
-              paymentMethod={paymentMethod}
-              setPaymentMethod={setPaymentMethod}
               plan={plan}
               setPlan={setPlan}
               loading={loading}
@@ -189,6 +207,7 @@ export function PendingPage() {
               t={t}
               locale={locale}
             />
+            {whatsappLink}
           </>
         ) : (
           <>
@@ -204,6 +223,7 @@ export function PendingPage() {
             <div className="bg-[#00e6a6]/5 border border-[#00e6a6]/20 rounded-xl px-4 py-3 text-[#00e6a6] text-sm font-['Hind_Siliguri']">
               ✅ {locale === 'ar' ? 'تم إرسال الدفع، في انتظار الموافقة' : locale === 'en' ? 'Payment submitted, awaiting approval' : 'পেমেন্ট জমা দেওয়া হয়েছে, অনুমোদনের অপেক্ষায়'}
             </div>
+            {whatsappLink}
             <button
               onClick={handleGoHome}
               className="mt-6 inline-flex items-center gap-2 text-[#94a3b8] hover:text-white text-sm transition-colors font-['Hind_Siliguri'] min-h-[44px]"
@@ -222,8 +242,6 @@ interface PaymentFormProps {
   transactionId: string
   setTransactionId: (v: string) => void
   amount: string
-  paymentMethod: PaymentMethod
-  setPaymentMethod: (v: PaymentMethod) => void
   plan: Plan
   setPlan: (v: Plan) => void
   loading: boolean
@@ -238,8 +256,6 @@ function PaymentForm({
   transactionId,
   setTransactionId,
   amount,
-  paymentMethod,
-  setPaymentMethod,
   plan,
   setPlan,
   loading,
@@ -290,29 +306,6 @@ function PaymentForm({
         </div>
       </div>
 
-      {/* Payment Method */}
-      <div>
-        <label className="block text-[#cbd5e1] text-sm font-bold mb-2 font-['Hind_Siliguri']">
-          {t.student.paymentMethod}
-        </label>
-        <div className="grid grid-cols-3 gap-2">
-          {(['bkash', 'nagad', 'rocket'] as PaymentMethod[]).map((method) => (
-            <button
-              key={method}
-              type="button"
-              onClick={() => setPaymentMethod(method)}
-              className={`px-3 py-2.5 rounded-xl text-sm font-bold transition-all font-['Inter'] min-h-[44px] ${
-                paymentMethod === method
-                  ? 'bg-[#00e6a6] text-[#07110d] border border-[#00e6a6]'
-                  : 'bg-white/[0.06] text-[#94a3b8] border border-white/10 hover:text-white'
-              }`}
-            >
-              {method === 'bkash' ? 'bKash' : method === 'nagad' ? 'Nagad' : 'Rocket'}
-            </button>
-          ))}
-        </div>
-      </div>
-
       {/* Amount */}
       <div>
         <label className="block text-[#cbd5e1] text-sm font-bold mb-2 font-['Hind_Siliguri']">
@@ -325,6 +318,17 @@ function PaymentForm({
           required
           className="w-full h-12 px-4 rounded-xl bg-white/[0.06] border border-white/10 text-white placeholder-[#94a3b8] text-sm focus:border-[#00e6a6] transition-colors font-['Hind_Siliguri']"
         />
+      </div>
+
+      {/* How to pay */}
+      <div className="rounded-xl border border-[#fbbf24]/30 bg-[#fbbf24]/5 px-4 py-3 text-sm text-[#fbbf24] font-['Hind_Siliguri'] leading-relaxed">
+        <p>
+          {locale === 'ar' ? 'أولاً أرسل المبلغ عبر bKash (Send Money) إلى:' : locale === 'en' ? 'First, use bKash Send Money to:' : 'আগে bKash থেকে এই নম্বরে Send Money করুন:'}
+        </p>
+        <p className="select-all text-2xl font-black font-['Inter'] my-1">{BKASH_NUMBER}</p>
+        <p>
+          {locale === 'ar' ? 'ثم اكتب معرف المعاملة (TrxID) أدناه.' : locale === 'en' ? 'Then enter the TrxID below.' : 'তারপর পাওয়া TrxID নিচে লিখুন।'}
+        </p>
       </div>
 
       {/* Transaction ID */}

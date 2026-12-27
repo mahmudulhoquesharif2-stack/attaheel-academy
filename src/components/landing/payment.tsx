@@ -123,48 +123,7 @@ export function Payment() {
             ✓ {t.payment.verifiedNumbers}
           </div>
 
-          {/* Payment field 1 */}
-          <div
-            className="grid grid-cols-[1fr_auto] gap-3.5 items-center mt-4 p-4 rounded-[22px] max-sm:grid-cols-1"
-            style={{
-              background: 'rgba(4, 8, 13, 0.5)',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
-              boxShadow:
-                'inset 5px 5px 12px rgba(0, 0, 0, 0.55), inset -4px -4px 12px rgba(255, 255, 255, 0.035)',
-            }}
-          >
-            <div>
-              <strong className="block text-white font-['Inter'] text-[28px] leading-[1.1] max-sm:text-2xl">
-                01837772215
-              </strong>
-              <span className="text-[#94a3b8] text-sm font-bold">{t.payment.personal}</span>
-            </div>
-            <div className="flex gap-2 max-sm:w-full">
-              <button
-                type="button"
-                onClick={() => handleCopy('01837772215')}
-                className="inline-grid place-items-center min-w-[52px] min-h-[44px] h-[42px] border-0 rounded-[14px] text-[#06110d] bg-[#fbbf24] font-['Inter'] text-xs font-black cursor-pointer max-sm:flex-1"
-              >
-                {copied === '01837772215' ? t.common.copied : t.common.copy}
-              </button>
-              <a
-                href="https://wa.me/8801837772215"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-grid place-items-center min-w-[52px] h-[42px] border-0 rounded-[14px] text-[#06110d] bg-[#00e6a6] font-['Inter'] text-xs font-black max-sm:flex-1"
-              >
-                WA
-              </a>
-              <a
-                href="tel:01837772215"
-                className="inline-grid place-items-center min-w-[52px] h-[42px] border-0 rounded-[14px] text-[#06110d] bg-[#00e6a6] font-['Inter'] text-xs font-black max-sm:flex-1"
-              >
-                Call
-              </a>
-            </div>
-          </div>
-
-          {/* Payment field 2 */}
+          {/* bKash number */}
           <div
             className="grid grid-cols-[1fr_auto] gap-3.5 items-center mt-4 p-4 rounded-[22px] max-sm:grid-cols-1"
             style={{
