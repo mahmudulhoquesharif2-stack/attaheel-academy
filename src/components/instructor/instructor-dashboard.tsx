@@ -9,6 +9,7 @@ import {
   Bell, Settings, CheckCircle, XCircle, Clock, Plus, Trash2, UserCheck,
   UserX, Eye, Phone, Mail, BookOpen
 } from 'lucide-react'
+import { SmsMatch } from './sms-match'
 
 type InstructorTab = 'students' | 'payments' | 'calendar' | 'zoom' | 'announcements' | 'settings'
 
@@ -336,6 +337,8 @@ export function InstructorDashboard() {
           ))}
         </div>
       </div>
+
+      <SmsMatch payments={payments} onApprove={(id) => handleApprovePayment(id, 'approved')} />
 
       {filteredPayments.length === 0 ? (
         <div className={cardCls + ' text-center py-12'}>
