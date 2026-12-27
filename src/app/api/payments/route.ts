@@ -14,11 +14,15 @@ export async function POST(request: NextRequest) {
     }
 
     const body = await request.json()
-    const { transactionId, amount, paymentMethod, plan } = body
+    const { transactionId, paymentMethod, plan } = body
 
-    if (!transactionId || !amount || !paymentMethod) {
+    // The fee comes from the server, never from the browser
+    const selectedPlan = plan === 'madrasha' ? 'madrasha' : 'general'
+    const amount = selectedPlan === 'madrasha' ? '3900' : '5300'
+
+    if (!transactionId || !paymentMethod) {
       return NextResponse.json(
-        { error: 'Transaction ID, amount, and payment method are required' },
+        { error: 'Transaction ID and payment method are required' },
         { status: 400 }
       )
     }
@@ -27,9 +31,9 @@ export async function POST(request: NextRequest) {
       data: {
         userId: authResult.user.userId,
         transactionId,
-        amount: String(amount),
+        amount,
         paymentMethod,
-        plan: plan || 'general',
+        plan: selectedPlan,
         status: 'pending',
       },
     })

@@ -15,6 +15,7 @@ import {
 } from 'lucide-react'
 
 type PaymentMethod = 'bkash' | 'nagad' | 'rocket'
+const COURSE_FEES = { madrasha: '3900', general: '5300' } as const
 type Plan = 'madrasha' | 'general'
 
 export function PendingPage() {
@@ -24,9 +25,10 @@ export function PendingPage() {
   const paymentStatus = user?.paymentStatus || 'none'
 
   const [transactionId, setTransactionId] = useState('')
-  const [amount, setAmount] = useState('')
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('bkash')
   const [plan, setPlan] = useState<Plan>('general')
+  // Display only: the server sets the real amount from the plan
+  const amount = COURSE_FEES[plan]
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState(false)
@@ -36,10 +38,6 @@ export function PendingPage() {
     setError('')
     if (!transactionId.trim()) {
       setError(locale === 'ar' ? 'أدخل معرف المعاملة' : locale === 'en' ? 'Enter transaction ID' : 'ট্রানজেকশন আইডি দিন')
-      return
-    }
-    if (!amount.trim()) {
-      setError(locale === 'ar' ? 'أدخل المبلغ' : locale === 'en' ? 'Enter amount' : 'পরিমাণ দিন')
       return
     }
 
@@ -53,7 +51,6 @@ export function PendingPage() {
         },
         body: JSON.stringify({
           transactionId: transactionId.trim(),
-          amount: amount.trim(),
           paymentMethod,
           plan,
         }),
@@ -140,7 +137,6 @@ export function PendingPage() {
             transactionId={transactionId}
             setTransactionId={setTransactionId}
             amount={amount}
-            setAmount={setAmount}
             paymentMethod={paymentMethod}
             setPaymentMethod={setPaymentMethod}
             plan={plan}
@@ -182,7 +178,6 @@ export function PendingPage() {
               transactionId={transactionId}
               setTransactionId={setTransactionId}
               amount={amount}
-              setAmount={setAmount}
               paymentMethod={paymentMethod}
               setPaymentMethod={setPaymentMethod}
               plan={plan}
@@ -227,7 +222,6 @@ interface PaymentFormProps {
   transactionId: string
   setTransactionId: (v: string) => void
   amount: string
-  setAmount: (v: string) => void
   paymentMethod: PaymentMethod
   setPaymentMethod: (v: PaymentMethod) => void
   plan: Plan
@@ -244,7 +238,6 @@ function PaymentForm({
   transactionId,
   setTransactionId,
   amount,
-  setAmount,
   paymentMethod,
   setPaymentMethod,
   plan,
@@ -280,7 +273,7 @@ function PaymentForm({
             }`}
           >
             {t.student.madrasha}
-            <span className="block text-xs opacity-70 mt-0.5">৳ {locale === 'ar' ? '١٠٠/شهر' : locale === 'en' ? '100/mo' : '১০০/মাস'}</span>
+            <span className="block text-xs opacity-70 mt-0.5">৳ {locale === 'ar' ? '٣٬٩٠٠' : locale === 'en' ? '3,900' : '৩,৯০০'}</span>
           </button>
           <button
             type="button"
@@ -292,7 +285,7 @@ function PaymentForm({
             }`}
           >
             {t.student.general}
-            <span className="block text-xs opacity-70 mt-0.5">৳ {locale === 'ar' ? '٢٠٠/شهر' : locale === 'en' ? '200/mo' : '২০০/মাস'}</span>
+            <span className="block text-xs opacity-70 mt-0.5">৳ {locale === 'ar' ? '٥٬٣٠٠' : locale === 'en' ? '5,300' : '৫,৩০০'}</span>
           </button>
         </div>
       </div>
@@ -327,9 +320,8 @@ function PaymentForm({
         </label>
         <input
           type="text"
-          placeholder={locale === 'ar' ? 'أدخل المبلغ' : locale === 'en' ? 'Enter amount' : 'পরিমাণ লিখুন'}
           value={amount}
-          onChange={(e) => setAmount(e.target.value)}
+          readOnly
           required
           className="w-full h-12 px-4 rounded-xl bg-white/[0.06] border border-white/10 text-white placeholder-[#94a3b8] text-sm focus:border-[#00e6a6] transition-colors font-['Hind_Siliguri']"
         />
