@@ -1,9 +1,35 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/lib/db'
-import { requireInstructor } from '@/lib/middleware'
+import { authenticate, requireInstructor } from '@/lib/middleware'
 
-export async function GET() {
+export async function GET(request: NextRequest) {
   try {
+    const authResult = authenticate(request)
+
+    if (!authResult.success) {
+      return NextResponse.json(
+        { error: authResult.error },
+        { status: authResult.status }
+      )
+    }
+
+    // Read from the database: the token may hold an old role or payment status
+    const user = await db.user.findUnique({
+      where: { id: authResult.user.userId },
+      select: { role: true, paymentStatus: true, isActive: true },
+    })
+
+    const allowed =
+      user?.isActive &&
+      (user.role === 'instructor' || user.paymentStatus === 'approved')
+
+    if (!allowed) {
+      return NextResponse.json(
+        { error: 'Approved enrollment required' },
+        { status: 403 }
+      )
+    }
+
     const zoomClasses = await db.zoomClass.findMany({
       where: { isActive: true },
       orderBy: { date: 'asc' },
