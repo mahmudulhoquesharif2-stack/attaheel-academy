@@ -37,6 +37,7 @@ model Payment {
   amount          String
   paymentMethod   String   @default("bkash") // "bkash" | "nagad" | "rocket" | "bank"
   transactionId   String
+  senderNumber    String?  // bKash number the money was sent from
   status          String   @default("pending") // "pending" | "approved" | "rejected"
   plan            String   @default("general") // "madrasha" | "general"
   notes           String?

@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useAuthStore } from '@/lib/auth-store'
 import { useNavStore } from '@/lib/nav-store'
 import { useLanguageStore } from '@/lib/i18n'
+import { normalizeSenderNumber } from '@/lib/payment-input'
 import {
   Clock,
   Copy,
@@ -27,6 +28,7 @@ export function PendingPage() {
   const paymentStatus = user?.paymentStatus || 'none'
 
   const [transactionId, setTransactionId] = useState('')
+  const [senderNumber, setSenderNumber] = useState('')
   const [plan, setPlan] = useState<Plan>('general')
   // Display only: the server sets the real amount from the plan
   const amount = COURSE_FEES[plan]
@@ -41,6 +43,10 @@ export function PendingPage() {
       setError(locale === 'ar' ? 'أدخل معرف المعاملة' : locale === 'en' ? 'Enter transaction ID' : 'ট্রানজেকশন আইডি দিন')
       return
     }
+    if (!normalizeSenderNumber(senderNumber)) {
+      setError(locale === 'ar' ? 'أدخل رقم bKash المرسِل (11 رقمًا)' : locale === 'en' ? 'Enter the 11-digit bKash number you sent from' : 'যে bKash নম্বর থেকে টাকা পাঠিয়েছেন, সেই ১১ সংখ্যার নম্বর দিন')
+      return
+    }
 
     setLoading(true)
     try {
@@ -52,6 +58,7 @@ export function PendingPage() {
         },
         body: JSON.stringify({
           transactionId: transactionId.trim(),
+          senderNumber,
           paymentMethod: 'bkash',
           plan,
         }),
@@ -95,6 +102,7 @@ export function PendingPage() {
     'আসসালামু আলাইকুম। আমি At Taheel Academy-তে ভর্তি হতে চাই।',
     ...details.filter(([, value]) => value).map(([label, value]) => `${label}: ${value}`),
     ...(trx ? [`bKash TrxID: ${trx}`, `টাকা: ${amount}`] : []),
+    ...(trx && senderNumber.trim() ? [`প্রেরকের bKash নম্বর: ${senderNumber.trim()}`] : []),
   ].join('\n')
   const whatsappLink = (
     <a
@@ -170,6 +178,8 @@ export function PendingPage() {
           <PaymentForm
             transactionId={transactionId}
             setTransactionId={setTransactionId}
+            senderNumber={senderNumber}
+            setSenderNumber={setSenderNumber}
             amount={amount}
             plan={plan}
             setPlan={setPlan}
@@ -210,6 +220,8 @@ export function PendingPage() {
             <PaymentForm
               transactionId={transactionId}
               setTransactionId={setTransactionId}
+              senderNumber={senderNumber}
+              setSenderNumber={setSenderNumber}
               amount={amount}
               plan={plan}
               setPlan={setPlan}
@@ -254,6 +266,8 @@ export function PendingPage() {
 interface PaymentFormProps {
   transactionId: string
   setTransactionId: (v: string) => void
+  senderNumber: string
+  setSenderNumber: (v: string) => void
   amount: string
   plan: Plan
   setPlan: (v: Plan) => void
@@ -268,6 +282,8 @@ interface PaymentFormProps {
 function PaymentForm({
   transactionId,
   setTransactionId,
+  senderNumber,
+  setSenderNumber,
   amount,
   plan,
   setPlan,
@@ -374,6 +390,22 @@ function PaymentForm({
         <p>
           {locale === 'ar' ? 'ثم اكتب معرف المعاملة (TrxID) أدناه.' : locale === 'en' ? 'Then enter the TrxID below.' : 'তারপর পাওয়া TrxID নিচে লিখুন।'}
         </p>
+      </div>
+
+      {/* Sender number */}
+      <div>
+        <label className="block text-[#cbd5e1] text-sm font-bold mb-2 font-['Hind_Siliguri']">
+          {locale === 'ar' ? 'رقم bKash المرسِل' : locale === 'en' ? 'Your bKash number (sent from)' : 'যে bKash নম্বর থেকে টাকা পাঠিয়েছেন'}
+        </label>
+        <input
+          type="tel"
+          inputMode="numeric"
+          placeholder="01XXXXXXXXX"
+          value={senderNumber}
+          onChange={(e) => setSenderNumber(e.target.value)}
+          required
+          className="w-full h-12 px-4 rounded-xl bg-white/[0.06] border border-white/10 text-white placeholder-[#94a3b8] text-sm focus:border-[#00e6a6] transition-colors font-['Inter']"
+        />
       </div>
 
       {/* Transaction ID */}

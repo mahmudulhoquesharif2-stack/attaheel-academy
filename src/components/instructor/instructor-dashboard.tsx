@@ -40,7 +40,7 @@ interface StudentUser {
 
 interface Payment {
   id: string; userId: string; amount: string; paymentMethod: string;
-  transactionId: string; status: string; plan: string; notes: string | null;
+  transactionId: string; senderNumber: string | null; status: string; plan: string; notes: string | null;
   createdAt: string; user: { name: string; email: string }
 }
 
@@ -371,6 +371,10 @@ export function InstructorDashboard() {
                 <div className="bg-[rgba(4,8,13,0.5)] rounded-xl p-3">
                   <p className="text-[#94a3b8] text-[10px] font-bold">{l('ট্রানজেকশন ID', 'Transaction ID', 'معرف المعاملة')}</p>
                   <p className="text-white font-bold text-xs break-all">{p.transactionId}</p>
+                </div>
+                <div className="bg-[rgba(4,8,13,0.5)] rounded-xl p-3">
+                  <p className="text-[#94a3b8] text-[10px] font-bold">{l('প্রেরকের নম্বর', 'Sender Number', 'رقم المرسل')}</p>
+                  <p className="text-white font-bold text-xs break-all">{p.senderNumber || '—'}</p>
                 </div>
                 <div className="bg-[rgba(4,8,13,0.5)] rounded-xl p-3">
                   <p className="text-[#94a3b8] text-[10px] font-bold">{l('প্ল্যান', 'Plan', 'الخطة')}</p>
