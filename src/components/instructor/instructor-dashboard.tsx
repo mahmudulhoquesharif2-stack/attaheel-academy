@@ -126,7 +126,7 @@ export function InstructorDashboard() {
     if (!token) return
     try {
       const res = await fetch('/api/zoom', { headers })
-      if (res.ok) { const data = await res.json(); setZoomClasses(data.classes || []) }
+      if (res.ok) { const data = await res.json(); setZoomClasses(data.zoomClasses || []) }
     } catch { /* silent */ }
   }, [token])
 

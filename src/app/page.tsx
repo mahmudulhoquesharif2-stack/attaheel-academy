@@ -19,6 +19,7 @@ import { Payment } from '@/components/landing/payment'
 import { Footer } from '@/components/landing/footer'
 
 // Dashboard components
+import { InstructorDashboard } from '@/components/instructor/instructor-dashboard'
 import { StudentDashboard } from '@/components/student/student-dashboard'
 import { PendingPage } from '@/components/student/pending-page'
 import { AuthDialogs } from '@/components/student/auth-dialogs'
@@ -113,35 +114,9 @@ export default function Home() {
     return <StudentDashboard />
   }
 
-  // Authenticated instructor → Simple dashboard placeholder
+  // Authenticated instructor → Dashboard
   if (currentView === 'instructor-dashboard' && isAuthenticated && user?.role === 'instructor') {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-[#090d13] p-4">
-        <div className="glass rounded-2xl p-6 sm:p-8 text-center max-w-md">
-          <img
-            src="/logo.png"
-            alt="At Taheel"
-            className="w-16 h-16 rounded-full mx-auto mb-4"
-            style={{ boxShadow: '0 0 24px rgba(0, 230, 166, 0.2)' }}
-          />
-          <h2 className="text-2xl font-bold text-white mb-2 font-['Hind_Siliguri']">
-            {t.instructor.panel}
-          </h2>
-          <p className="text-[#94a3b8] font-['Hind_Siliguri']">
-            {t.instructor.welcome}, {user?.name}! {t.instructor.comingSoon}
-          </p>
-          <button
-            onClick={() => {
-              useAuthStore.getState().logout()
-              setView('landing')
-            }}
-            className="mt-6 px-6 py-2.5 rounded-xl bg-white/[0.06] border border-white/10 text-[#94a3b8] hover:text-white text-sm font-bold transition-colors font-['Hind_Siliguri'] min-h-[44px]"
-          >
-            {t.common.logout}
-          </button>
-        </div>
-      </div>
-    )
+    return <InstructorDashboard />
   }
 
   // Landing page (default)
