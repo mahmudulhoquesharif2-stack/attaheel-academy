@@ -6,6 +6,7 @@ import { useNavStore } from '@/lib/nav-store'
 import { useLanguageStore } from '@/lib/i18n'
 import {
   Clock,
+  Copy,
   CheckCircle,
   XCircle,
   CreditCard,
@@ -77,10 +78,22 @@ export function PendingPage() {
   // Message the student can send on WhatsApp. It does not confirm a payment:
   // the instructor still checks the TrxID in the bKash app.
   const trx = transactionId.trim()
+  // Every registration field except the password; empty ones are left out
+  const background =
+    user?.backgroundType === 'madrasha' ? 'মাদরাসা' : user?.backgroundType === 'general' ? 'জেনারেল' : ''
+  const details: [string, string | null | undefined][] = [
+    ['নাম', user?.name],
+    ['ইমেইল', user?.email],
+    ['ফোন', user?.phone],
+    ['WhatsApp', user?.whatsapp],
+    ['ব্যাকগ্রাউন্ড', background],
+    ['বর্তমান শ্রেণি/স্তর', user?.currentLevel],
+    ['শহর', user?.city],
+    ['দেশ', user?.country],
+  ]
   const message = [
     'আসসালামু আলাইকুম। আমি At Taheel Academy-তে ভর্তি হতে চাই।',
-    `নাম: ${user?.name ?? ''}`,
-    `ইমেইল: ${user?.email ?? ''}`,
+    ...details.filter(([, value]) => value).map(([label, value]) => `${label}: ${value}`),
     ...(trx ? [`bKash TrxID: ${trx}`, `টাকা: ${amount}`] : []),
   ].join('\n')
   const whatsappLink = (
@@ -265,6 +278,28 @@ function PaymentForm({
   t,
   locale,
 }: PaymentFormProps) {
+  const [copied, setCopied] = useState(false)
+
+  const copyNumber = async () => {
+    try {
+      await navigator.clipboard.writeText(BKASH_NUMBER)
+    } catch {
+      // Older or in-app browsers without the Clipboard API
+      const field = document.createElement('textarea')
+      field.value = BKASH_NUMBER
+      field.setAttribute('readonly', '')
+      field.style.position = 'fixed'
+      field.style.opacity = '0'
+      document.body.appendChild(field)
+      field.select()
+      const ok = document.execCommand('copy')
+      field.remove()
+      if (!ok) return
+    }
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2000)
+  }
+
   return (
     <form onSubmit={onSubmit} className="text-left space-y-4 mt-6">
       {error && (
@@ -326,6 +361,16 @@ function PaymentForm({
           {locale === 'ar' ? 'أولاً أرسل المبلغ عبر bKash (Send Money) إلى:' : locale === 'en' ? 'First, use bKash Send Money to:' : 'আগে bKash থেকে এই নম্বরে Send Money করুন:'}
         </p>
         <p className="select-all text-2xl font-black font-['Inter'] my-1">{BKASH_NUMBER}</p>
+        <button
+          type="button"
+          onClick={copyNumber}
+          className="mb-2 inline-flex items-center gap-2 px-4 min-h-[44px] rounded-xl bg-[#fbbf24] text-[#07110d] text-sm font-bold"
+        >
+          <Copy className="w-4 h-4" />
+          {copied
+            ? locale === 'ar' ? 'تم النسخ' : locale === 'en' ? 'Copied' : 'কপি হয়েছে'
+            : locale === 'ar' ? 'انسخ الرقم' : locale === 'en' ? 'Copy the number' : 'নাম্বারটি কপি করুন'}
+        </button>
         <p>
           {locale === 'ar' ? 'ثم اكتب معرف المعاملة (TrxID) أدناه.' : locale === 'en' ? 'Then enter the TrxID below.' : 'তারপর পাওয়া TrxID নিচে লিখুন।'}
         </p>
