@@ -9,19 +9,16 @@ import { initLocale, useLanguageStore } from '@/lib/i18n'
 import { Navbar } from '@/components/landing/navbar'
 import { Particles } from '@/components/landing/particles'
 import { Hero } from '@/components/landing/hero'
-import { Narrative } from '@/components/landing/narrative'
-import { Comparison } from '@/components/landing/comparison'
-import { Features } from '@/components/landing/features'
+import { SarfDemo } from '@/components/landing/sarf-demo'
+import { Faq } from '@/components/landing/faq'
 import { Qualification } from '@/components/landing/qualification'
 import { Pricing } from '@/components/landing/pricing'
-import { Schedule } from '@/components/landing/schedule'
 import { Payment } from '@/components/landing/payment'
 import { Footer } from '@/components/landing/footer'
 
 // Dashboard components
 import { InstructorDashboard } from '@/components/instructor/instructor-dashboard'
 import { StudentDashboard } from '@/components/student/student-dashboard'
-import { PendingPage } from '@/components/student/pending-page'
 import { AuthDialogs } from '@/components/student/auth-dialogs'
 
 // Loading screen
@@ -94,19 +91,7 @@ export default function Home() {
   // BUT if they navigated to landing, let them browse it with a payment reminder
   const needsPayment = isAuthenticated && user && user.role === 'student' && user.paymentStatus !== 'approved'
 
-  if (needsPayment && currentView !== 'landing') {
-    return (
-      <>
-        <PendingPage />
-        <AuthDialogs
-          mode={authDialog}
-          onClose={() => setAuthDialog(null)}
-          onSwitch={setAuthDialog}
-        />
-      </>
-    )
-  }
-
+  
   // Authenticated student with approved payment → Dashboard
   if (currentView === 'student-dashboard' && isAuthenticated && user?.role === 'student') {
     return <StudentDashboard />
@@ -122,15 +107,13 @@ export default function Home() {
     <>
       <div className="min-h-screen flex flex-col">
         <Particles />
-        <Navbar />
+        <Navbar onEnroll={() => (isAuthenticated ? setView('student-dashboard') : setAuthDialog('register'))} />
         <main className="flex-1">
-          <Hero onEnrollClick={() => setAuthDialog('register')} />
-          <Narrative />
-          <Comparison />
-          <Features />
-          <Qualification />
+          <Hero onEnrollClick={() => (isAuthenticated ? setView('student-dashboard') : setAuthDialog('register'))} />
+          <SarfDemo />
           <Pricing />
-          <Schedule />
+          <Qualification />
+          <Faq onEnroll={() => (isAuthenticated ? setView('student-dashboard') : setAuthDialog('register'))} />
           <Payment />
         </main>
         <Footer />

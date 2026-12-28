@@ -5,6 +5,7 @@ import { useAuthStore } from '@/lib/auth-store'
 import { useNavStore, type StudentTab } from '@/lib/nav-store'
 import { useLanguageStore } from '@/lib/i18n'
 import { Profile } from './profile'
+import { CourseCards } from './course-cards'
 import { Calendar } from './calendar'
 import { LiveClasses } from './live-classes'
 import { Announcements } from './announcements'
@@ -337,6 +338,7 @@ export function StudentDashboard() {
 
         {/* Page Content */}
         <main className="flex-1 p-3 sm:p-6 pb-20 lg:pb-6 overflow-y-auto overflow-x-hidden">
+          <CourseCards />
           {renderContent()}
         </main>
       </div>

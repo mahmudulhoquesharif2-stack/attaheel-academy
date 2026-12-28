@@ -10,21 +10,18 @@ const NAV_LINKS_CONFIG = {
     { href: '#course', label: 'Course' },
     { href: '#instructor', label: 'Instructor' },
     { href: '#pricing', label: 'Fees' },
-    { href: '#schedule', label: 'Schedule' },
     { href: '#payment', label: 'Payment' },
   ],
   bn: [
     { href: '#course', label: 'কোর্স' },
     { href: '#instructor', label: 'ইন্সট্রাক্টর' },
     { href: '#pricing', label: 'ফি' },
-    { href: '#schedule', label: 'শিডিউল' },
     { href: '#payment', label: 'পেমেন্ট' },
   ],
   ar: [
     { href: '#course', label: 'الدورة' },
     { href: '#instructor', label: 'المعلم' },
     { href: '#pricing', label: 'الرسوم' },
-    { href: '#schedule', label: 'الجدول' },
     { href: '#payment', label: 'الدفع' },
   ],
 }
@@ -35,7 +32,7 @@ const LANGUAGES: { code: Locale; label: string }[] = [
   { code: 'bn', label: 'BN' },
 ]
 
-export function Navbar() {
+export function Navbar({ onEnroll }: { onEnroll?: () => void }) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('course')
   const [scrolled, setScrolled] = useState(false)
@@ -181,7 +178,7 @@ export function Navbar() {
             href="#payment"
             onClick={(e) => {
               e.preventDefault()
-              handleNavClick('#payment')
+              onEnroll?.()
             }}
             className="hidden lg:inline-flex items-center justify-center min-h-[46px] px-[22px] border-0 rounded-full text-[#07110d] font-bold cursor-pointer whitespace-nowrap transition-transform duration-220 hover:-translate-y-0.5"
             style={{

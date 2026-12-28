@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./neu.css";
+import "./neu-app.css";
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {

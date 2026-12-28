@@ -1,0 +1,55 @@
+/* Landing page only: lavender neumorphism with navy and indigo */
+div.flex-col:has(> main > #home) {background:#e7e7f7;color:#1e1b3a}
+div.flex-col:has(> main > #home) :is(h1,h2,h3,strong,.text-white){color:#1e1b3a!important}
+div.flex-col:has(> main > #home) :is(p,ul,.text-\[\#cbd5e1\],.text-\[\#94a3b8\]){color:#48456b!important}
+div.flex-col:has(> main > #home) .text-\[\#00e6a6\]{color:#4b35c9!important}
+div.flex-col:has(> main > #home) .text-\[\#fbbf24\]{color:#a34a06!important}
+div.flex-col:has(> main > #home) .text-\[\#38bdf8\]{color:#3730a3!important}
+div.flex-col:has(> main > #home) .gradient-text{color:transparent!important;background-image:linear-gradient(100deg,#6d5ae6,#3b27a8)}
+div.flex-col:has(> main > #home) .arabic-text{color:#4b35c9;text-shadow:none}
+
+/* raised surfaces */
+div.flex-col:has(> main > #home) :is(nav,article,#course .grid,.aspect-square,[role="group"]),div.flex-col:has(> main > #home) .w-\[86px\]{background:#e7e7f7!important;border:1px solid #ffffffb3!important;box-shadow:-8px -8px 18px #fff,8px 8px 20px #504b8c38!important}
+/* pressed-in surfaces */
+div.flex-col:has(> main > #home) :is(aside,#payment article .grid,#schedule .grid.p-\[22px\]),div.flex-col:has(> main > #home) .bg-white\/\[0\.055\]{background:#e3e3f5!important;border:0!important;box-shadow:inset 5px 5px 11px #504b8c33,inset -5px -5px 11px #fff!important}
+div.flex-col:has(> main > #home) span.uppercase,div.flex-col:has(> main > #home) .rounded-full.text-sm{color:#4b35c9!important;background:#e7e7f7!important;border:0!important;box-shadow:-3px -3px 7px #fff,3px 3px 8px #504b8c33}
+
+/* solid indigo actions, so they stay readable in sunlight */
+div.flex-col:has(> main > #home) :is(#home .flex-wrap>a:first-child,header nav>a[href="#payment"],#payment article>a[href^="https://wa.me"],article>div.rounded-full,.bg-\[\#00e6a6\]){background:linear-gradient(135deg,#6d5ae6,#4330b8)!important;color:#fff!important;box-shadow:-4px -4px 10px #fff,5px 6px 14px #4330b859!important}
+div.flex-col:has(> main > #home) #payment article>a[href^="https://wa.me"] span{color:#fff!important}
+div.flex-col:has(> main > #home) #home a[href="#schedule"]{background:#e7e7f7!important;color:#1e1b3a!important;border:0!important;box-shadow:-6px -6px 14px #fff,6px 6px 16px #504b8c40}
+div.flex-col:has(> main > #home) :is(#home .flex-wrap>a,header nav>a,button):active{box-shadow:inset 4px 4px 9px #1e1b3a40!important}
+div.flex-col:has(> main > #home) :is(.h-\[2px\],.h-\[3px\]){background:#6d5ae6!important;box-shadow:none!important}
+
+/* hero photo: same layout, new colours */
+div.flex-col:has(> main > #home) #instructor .absolute.inset-\[34px\]{border-color:#6d5ae633!important;box-shadow:inset 6px 6px 16px #504b8c2e,inset -6px -6px 16px #fff!important}
+div.flex-col:has(> main > #home) #instructor .-z-\[1\]{display:none}
+div.flex-col:has(> main > #home) #instructor .z-\[5\]{background:#1e1b3aeb!important;border-color:#ffffff26!important;box-shadow:0 14px 30px #1e1b3a59!important}
+div.flex-col:has(> main > #home) #instructor .z-\[5\] strong{color:#fff!important}
+div.flex-col:has(> main > #home) #instructor .z-\[5\] span{color:#c9c2ff!important}
+
+div.flex-col:has(> main > #home) footer{background:#1e1b3a!important;border:0!important}
+div.flex-col:has(> main > #home) footer :is(h3){color:#fff!important}
+div.flex-col:has(> main > #home) footer :is(p,a,div){color:#c9c6ea!important}
+
+/* tighter top, navbar ends inside the curve */
+div.flex-col:has(> main > #home) header nav{padding:0 14px!important}
+div.flex-col:has(> main > #home) #home{min-height:0!important;padding-top:96px!important;padding-bottom:40px!important}
+div.flex-col:has(> main > #home) #home h1{margin-top:0}
+div.flex-col:has(> main > #home) #instructor{min-height:0!important}
+div.flex-col:has(> main > #home) main section:not(#home){padding-top:56px;padding-bottom:56px}
+@media (max-width:1023px){div.flex-col:has(> main > #home) #home{padding-top:132px!important}div.flex-col:has(> main > #home) header nav{padding:0 10px!important}}
+/* less clutter */
+div.flex-col:has(> main > #home) span.uppercase,div.flex-col:has(> main > #home) p:empty,div.flex-col:has(> main > #home) #payment .rounded-full.text-sm,div.flex-col:has(> main > #home) #pricing article>span,div.flex-col:has(> main > #home) #pricing article>div.absolute,div.flex-col:has(> main > #home) #pricing li:nth-child(3),div.flex-col:has(> main > #home) #pricing li:nth-child(5),div.flex-col:has(> main > #home) footer .container>div:nth-child(2),div.flex-col:has(> main > #home) footer .container>div:nth-child(3),div.flex-col:has(> main > #home) footer .container>div:nth-child(5){display:none!important}
+div.flex-col:has(> main > #home) footer .container{grid-template-columns:2fr 1fr}
+
+/* payment section */
+div.flex-col:has(> main > #home) .pay-card{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;padding:32px;border-radius:32px;box-shadow:-10px -10px 22px #fff,10px 10px 24px #504b8c38}
+div.flex-col:has(> main > #home) .pay-num{display:grid;place-items:center;width:40px;height:40px;border-radius:14px;color:#4b35c9;box-shadow:-4px -4px 9px #fff,4px 4px 10px #504b8c40}
+div.flex-col:has(> main > #home) .pay-box{background:linear-gradient(145deg,#2b2654,#1b1736);color:#fff;border-radius:26px;padding:28px;text-align:center}
+div.flex-col:has(> main > #home) .pay-label{color:#c9c2ff;font-weight:700}
+div.flex-col:has(> main > #home) .pay-number{font-size:clamp(28px,7vw,38px);font-weight:900;letter-spacing:1px;margin:6px 0 16px;user-select:all}
+div.flex-col:has(> main > #home) .pay-copy{width:100%;min-height:50px;border-radius:16px;font-weight:800;color:#fff;background:linear-gradient(135deg,#7c6cf0,#5b47d6)}
+div.flex-col:has(> main > #home) .pay-links{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+div.flex-col:has(> main > #home) .pay-links a{display:grid;place-items:center;min-height:46px;border-radius:14px;border:1px solid #ffffff33;font-weight:700}
+@media (max-width:767px){div.flex-col:has(> main > #home) .pay-card{grid-template-columns:1fr;padding:20px}}

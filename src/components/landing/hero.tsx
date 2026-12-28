@@ -32,10 +32,8 @@ export function Hero({ onEnrollClick }: HeroProps) {
               <a
                 href={isAuthenticated ? '#payment' : undefined}
                 onClick={(e) => {
-                  if (!isAuthenticated) {
-                    e.preventDefault()
-                    onEnrollClick?.()
-                  }
+                  e.preventDefault()
+                  onEnrollClick?.()
                 }}
                 className="inline-flex items-center justify-center min-h-[54px] px-7 rounded-full text-[15px] font-black cursor-pointer whitespace-nowrap transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_32px_rgba(255,255,255,0.15)] max-sm:w-full max-sm:min-h-[48px]"
                 style={{
@@ -48,17 +46,6 @@ export function Hero({ onEnrollClick }: HeroProps) {
                 }}
               >
                 {t.hero.enrollNow}
-              </a>
-              <a
-                href="#schedule"
-                className="inline-flex items-center justify-center min-h-[54px] px-7 rounded-full text-[17px] font-black cursor-pointer whitespace-nowrap transition-transform duration-220 hover:-translate-y-0.5 max-sm:w-full max-sm:min-h-[48px]"
-                style={{
-                  color: '#ffffff',
-                  background: 'rgba(255, 255, 255, 0.04)',
-                  border: '1px solid rgba(255, 255, 255, 0.16)',
-                }}
-              >
-                {t.hero.freeClass}
               </a>
             </div>
           </ScrollReveal>

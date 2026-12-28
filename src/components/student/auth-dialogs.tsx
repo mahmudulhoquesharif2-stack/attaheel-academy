@@ -113,10 +113,6 @@ export function AuthDialogs({ mode, onClose, onSwitch }: AuthDialogsProps) {
       setError(t.auth.passwordMinLength)
       return
     }
-    if (regPassword !== regConfirmPassword) {
-      setError(t.auth.passwordMismatch)
-      return
-    }
     setLoading(true)
     const result = await register({
       name: regName,
@@ -284,104 +280,12 @@ export function AuthDialogs({ mode, onClose, onSwitch }: AuthDialogsProps) {
                 ⚠️ {t.auth.passwordHint}
               </p>
             </div>
-            {/* Confirm Password */}
+            {/* Mobile number */}
             <div className="relative">
-              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94a3b8]" />
-              <input
-                type={showPassword ? 'text' : 'password'}
-                placeholder={t.auth.confirmPassword}
-                value={regConfirmPassword}
-                onChange={(e) => setRegConfirmPassword(e.target.value)}
-                required
-                className="w-full h-11 pl-10 pr-4 rounded-xl bg-white/[0.06] border border-white/10 text-white placeholder-[#94a3b8] text-sm focus:border-[#00e6a6] transition-colors font-['Hind_Siliguri']"
-              />
-            </div>
-            {/* Phone + WhatsApp */}
-            <div className="grid grid-cols-2 gap-3">
-              <div className="relative">
-                <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94a3b8]" />
-                <input
-                  type="tel"
-                  placeholder={t.auth.phone}
-                  value={regPhone}
-                  onChange={(e) => setRegPhone(e.target.value)}
-                  className="w-full h-11 pl-10 pr-3 rounded-xl bg-white/[0.06] border border-white/10 text-white placeholder-[#94a3b8] text-sm focus:border-[#00e6a6] transition-colors font-['Hind_Siliguri']"
-                />
-              </div>
-              <div className="relative">
-                <MessageCircle className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94a3b8]" />
-                <input
-                  type="tel"
-                  placeholder={t.auth.whatsapp}
-                  value={regWhatsapp}
-                  onChange={(e) => setRegWhatsapp(e.target.value)}
-                  className="w-full h-11 pl-10 pr-3 rounded-xl bg-white/[0.06] border border-white/10 text-white placeholder-[#94a3b8] text-sm focus:border-[#00e6a6] transition-colors font-['Hind_Siliguri']"
-                />
-              </div>
-            </div>
-            {/* Background Type */}
-            <div>
-              <label className="block text-[#cbd5e1] text-xs font-bold mb-1.5 font-['Hind_Siliguri']">
-                {t.auth.backgroundType}
-              </label>
-              <div className="grid grid-cols-2 gap-3">
-                <button
-                  type="button"
-                  onClick={() => setRegBackgroundType('general')}
-                  className={`px-4 py-2.5 rounded-xl text-sm font-bold font-['Hind_Siliguri'] transition-all ${
-                    regBackgroundType === 'general'
-                      ? 'bg-[#fbbf24] text-[#07110d] border border-[#fbbf24]'
-                      : 'bg-white/[0.06] text-[#94a3b8] border border-white/10 hover:text-white'
-                  }`}
-                >
-                  {t.auth.backgroundGeneral}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setRegBackgroundType('madrasha')}
-                  className={`px-4 py-2.5 rounded-xl text-sm font-bold font-['Hind_Siliguri'] transition-all ${
-                    regBackgroundType === 'madrasha'
-                      ? 'bg-[#38bdf8] text-[#07110d] border border-[#38bdf8]'
-                      : 'bg-white/[0.06] text-[#94a3b8] border border-white/10 hover:text-white'
-                  }`}
-                >
-                  {t.auth.backgroundMadrasha}
-                </button>
-              </div>
-            </div>
-            {/* Current Level */}
-            <div className="relative">
-              <GraduationCap className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94a3b8]" />
-              <input
-                type="text"
-                placeholder={t.auth.currentLevel}
-                value={regCurrentLevel}
-                onChange={(e) => setRegCurrentLevel(e.target.value)}
-                className="w-full h-11 pl-10 pr-4 rounded-xl bg-white/[0.06] border border-white/10 text-white placeholder-[#94a3b8] text-sm focus:border-[#00e6a6] transition-colors font-['Hind_Siliguri']"
-              />
-            </div>
-            {/* City + Country */}
-            <div className="grid grid-cols-2 gap-3">
-              <div className="relative">
-                <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94a3b8]" />
-                <input
-                  type="text"
-                  placeholder={t.auth.city}
-                  value={regCity}
-                  onChange={(e) => setRegCity(e.target.value)}
-                  className="w-full h-11 pl-10 pr-3 rounded-xl bg-white/[0.06] border border-white/10 text-white placeholder-[#94a3b8] text-sm focus:border-[#00e6a6] transition-colors font-['Hind_Siliguri']"
-                />
-              </div>
-              <div className="relative">
-                <Globe className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94a3b8]" />
-                <input
-                  type="text"
-                  placeholder={t.auth.country}
-                  value={regCountry}
-                  onChange={(e) => setRegCountry(e.target.value)}
-                  className="w-full h-11 pl-10 pr-3 rounded-xl bg-white/[0.06] border border-white/10 text-white placeholder-[#94a3b8] text-sm focus:border-[#00e6a6] transition-colors font-['Hind_Siliguri']"
-                />
-              </div>
+              <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94a3b8]" />
+              <input type="tel" placeholder={t.auth.phone} value={regPhone}
+                onChange={(e) => setRegPhone(e.target.value)} required
+                className="w-full h-11 pl-10 pr-4 rounded-xl text-sm font-['Hind_Siliguri']" />
             </div>
             <button
               type="submit"

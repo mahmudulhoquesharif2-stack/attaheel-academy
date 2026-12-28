@@ -1,0 +1,35 @@
+/* Same neumorphic look on every screen: auth, payment, dashboards */
+:root{--background:#e7e7f7;--foreground:#1e1b3a;--card:#e7e7f7;--card-foreground:#1e1b3a;--popover:#e7e7f7;--popover-foreground:#1e1b3a;--muted-foreground:#48456b;--border:#504b8c26;--primary:#5b47d6;--primary-foreground:#fff;--ring:#6d5ae6}
+body::before{background:#e7e7f7!important}
+body::after{display:none}
+
+/* page and bars */
+[class*="bg-[#090d13]"],[class*="bg-[rgba(9,13,19"]{background:#e7e7f7!important}
+
+/* raised */
+.glass,.bg-white\/\[0\.06\],.bg-white\/\[0\.04\],.bg-white\/\[0\.03\],[style*="rgba(255, 255, 255, 0.06)"]{background:#e7e7f7!important;border:1px solid #ffffffb3!important;box-shadow:-6px -6px 14px #fff,6px 6px 16px #504b8c33!important}
+.glass::before{display:none}
+
+/* pressed in */
+input:not([type="checkbox"]),select,textarea,[class*="bg-[rgba(4,8,13"],.bg-white\/\[0\.12\]{background:#e3e3f5!important;color:#1e1b3a!important;border:1px solid #504b8c1f!important;box-shadow:inset 4px 4px 9px #504b8c2e,inset -4px -4px 9px #fff!important}
+input::placeholder,textarea::placeholder{color:#6b6890!important}
+input:focus,select:focus,textarea:focus{border-color:#6d5ae6!important}
+
+/* text */
+.text-white{color:#1e1b3a!important}
+[class*="text-[#94a3b8]"],[class*="text-[#cbd5e1]"],[class*="text-[#64748b]"]{color:#48456b!important}
+[class*="text-[#00e6a6]"],a[style*="color: rgb(0, 230, 166)"]{color:#4b35c9!important}
+[class*="text-[#fbbf24]"],[class*="text-[#f59e0b]"]{color:#92400e!important}
+[class*="text-[#38bdf8]"],[class*="text-[#a78bfa]"]{color:#3730a3!important}
+.text-red-400{color:#b91c1c!important}
+[class*="hover:text-white"]:not([class*="text-[#07110d]"]):hover{color:#1e1b3a!important}
+
+/* soft tints and lines */
+[class*="bg-[#00e6a6]/"],[class*="bg-[#38bdf8]/"]{background-color:#6d5ae61f!important}
+[class*="border-white/"],[class*="border-[#00e6a6]"]{border-color:#6d5ae640!important}
+
+/* main actions */
+.text-\[\#07110d\],.bg-\[\#00e6a6\],a[style*="linear-gradient(180deg, rgb(0, 230, 166)"],button[style*="linear-gradient(180deg, rgb(0, 230, 166)"]{background:linear-gradient(135deg,#6d5ae6,#4330b8)!important;color:#fff!important;box-shadow:-3px -3px 8px #fff,4px 5px 12px #4330b852!important}
+.bg-red-500.text-white{color:#fff!important}
+button:not(:disabled):active{box-shadow:inset 4px 4px 9px #1e1b3a40!important}
+img[src="/logo.png"]{box-shadow:none!important}

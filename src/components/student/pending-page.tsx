@@ -21,7 +21,7 @@ const WHATSAPP_NUMBER = '8801310787139'
 const COURSE_FEES = { madrasha: '3900', general: '5300' } as const
 type Plan = 'madrasha' | 'general'
 
-export function PendingPage() {
+export function PendingPage({ initialPlan = 'general', onClose }: { initialPlan?: 'madrasha' | 'general'; onClose?: () => void }) {
   const { user, token, setUser } = useAuthStore()
   const { setView } = useNavStore()
   const { t, locale } = useLanguageStore()
@@ -29,7 +29,7 @@ export function PendingPage() {
 
   const [transactionId, setTransactionId] = useState('')
   const [senderNumber, setSenderNumber] = useState('')
-  const [plan, setPlan] = useState<Plan>('general')
+  const [plan, setPlan] = useState<Plan>(initialPlan)
   // Display only: the server sets the real amount from the plan
   const amount = COURSE_FEES[plan]
   const [loading, setLoading] = useState(false)
@@ -116,7 +116,8 @@ export function PendingPage() {
   )
 
   const handleGoHome = () => {
-    setView('landing')
+    if (onClose) onClose()
+    else setView('landing')
   }
 
   // Payment pending state
