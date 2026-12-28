@@ -39,3 +39,5 @@ button[title="Login"] svg{width:22px;height:22px;color:#fff!important}
 button[title="Register"]{background:linear-gradient(135deg,#6d5ae6,#4330b8)!important}
 button[title="Register"] svg{background:none!important;box-shadow:none!important}
 @media (max-width:767px){button[title="Register"]{display:none!important}}
+/* WhatsApp message button only */
+a[href*="wa.me"][href*="?text="]{background:#25D366!important;color:#fff!important;border-color:#25D366!important;box-shadow:0 6px 14px #25d36655!important}
