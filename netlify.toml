@@ -1,0 +1,5 @@
+[build]
+command = "npx prisma generate && npx next build"
+publish = ".next"
+[build.environment]
+NODE_VERSION = "22"
