@@ -338,15 +338,15 @@ const en: TranslationStrings = {
   },
   qualification: {
     badge: 'Qualification Timeline',
-    title: 'Qualifications for Course Participation',
-    step1: 'Must be able to read the Holy Quran properly.',
-    step2: 'Must be able to write basic Arabic by hand.',
-    step3: 'Must have a smartphone and uninterrupted internet connection.',
-    step4: 'Must have the mindset to maintain focus, effort, and consistency.',
+    title: 'Before you join',
+    step1: 'Read the Quran correctly',
+    step2: 'Write basic Arabic by hand',
+    step3: 'A smartphone and internet',
+    step4: 'Time to study regularly',
   },
   pricing: {
     badge: 'Pricing 3.0',
-    title: 'Admission Plan According to Your Background',
+    title: 'Course fees',
     madrashaBg: 'Madrasha Background',
     madrashaPrice: '3,900 Taka',
     madrashaDuration: 'Duration',
@@ -398,7 +398,7 @@ const en: TranslationStrings = {
     personal: 'bKash Personal',
   },
   footer: {
-    brandDesc: 'A premium Islamic education platform where Arabic is taught through the combination of modern technology and traditional knowledge.',
+    brandDesc: 'Learn Arabic sarf online.',
     academy: 'Academy',
     about: 'About',
     mission: 'Mission',
@@ -960,7 +960,7 @@ const ar: TranslationStrings = {
 
 export const translations: Record<Locale, TranslationStrings> = { en, bn, ar }
 
-export const FALLBACK_LOCALE: Locale = 'bn'
+export const FALLBACK_LOCALE: Locale = 'en'
 
 export const localeNames: Record<Locale, string> = {
   en: 'EN',
