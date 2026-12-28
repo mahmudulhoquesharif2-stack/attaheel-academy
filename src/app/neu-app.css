@@ -33,3 +33,9 @@ input:focus,select:focus,textarea:focus{border-color:#6d5ae6!important}
 .bg-red-500.text-white{color:#fff!important}
 button:not(:disabled):active{box-shadow:inset 4px 4px 9px #1e1b3a40!important}
 img[src="/logo.png"]{box-shadow:none!important}
+/* login button: easy to see */
+button[title="Login"]{width:48px!important;height:48px!important;background:#4330b8!important;border:2px solid #fff!important;box-shadow:0 6px 16px #1e1b3a59!important}
+button[title="Login"] svg{width:22px;height:22px;color:#fff!important}
+button[title="Register"]{background:linear-gradient(135deg,#6d5ae6,#4330b8)!important}
+button[title="Register"] svg{background:none!important;box-shadow:none!important}
+@media (max-width:767px){button[title="Register"]{display:none!important}}
