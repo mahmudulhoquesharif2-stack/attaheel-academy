@@ -301,6 +301,17 @@ export function AuthDialogs({ mode, onClose, onSwitch }: AuthDialogsProps) {
           </form>
         )}
 
+        {mode === 'login' && (
+          <a
+            href={'https://wa.me/8801310787139?text=' + encodeURIComponent('I forgot my password. My email: ' + loginEmail)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block mt-4 text-center text-sm font-bold underline"
+          >
+            Forgot password? / পাসওয়ার্ড ভুলে গেছেন?
+          </a>
+        )}
+
         {/* Switch */}
         <div className="mt-5 text-center">
           <p className="text-[#94a3b8] text-sm font-['Hind_Siliguri']">

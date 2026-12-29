@@ -112,3 +112,9 @@ model Recording {
   videoId   String
   createdAt DateTime @default(now())
 }
+
+model LoginAttempt {
+  email     String   @id
+  count     Int      @default(1)
+  startedAt DateTime @default(now())
+}

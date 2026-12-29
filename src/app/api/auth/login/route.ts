@@ -18,6 +18,22 @@ export async function POST(request: NextRequest) {
     // Normalize email - trim and lowercase
     const normalizedEmail = email.trim().toLowerCase()
 
+    // 5 tries in 15 minutes per email. Counted before the password check.
+    await db.loginAttempt.deleteMany({
+      where: { email: normalizedEmail, startedAt: { lt: new Date(Date.now() - 15 * 60 * 1000) } },
+    })
+    const attempt = await db.loginAttempt.upsert({
+      where: { email: normalizedEmail },
+      create: { email: normalizedEmail },
+      update: { count: { increment: 1 } },
+    })
+    if (attempt.count > 5) {
+      return NextResponse.json(
+        { error: 'Too many tries. Wait 15 minutes. / অনেকবার ভুল হয়েছে, ১৫ মিনিট পরে চেষ্টা করুন।' },
+        { status: 429 }
+      )
+    }
+
     // Find user
     const user = await db.user.findUnique({ where: { email: normalizedEmail } })
     if (!user) {
@@ -45,6 +61,8 @@ export async function POST(request: NextRequest) {
         { status: 401 }
       )
     }
+
+    await db.loginAttempt.deleteMany({ where: { email: normalizedEmail } })
 
     // Generate token
     const token = generateToken({
