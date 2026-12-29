@@ -41,3 +41,7 @@ button[title="Register"] svg{background:none!important;box-shadow:none!important
 @media (max-width:767px){button[title="Register"]{display:none!important}}
 /* WhatsApp message button only */
 a[href*="wa.me"][href*="?text="]{background:#25D366!important;color:#fff!important;border-color:#25D366!important;box-shadow:0 6px 14px #25d36655!important}
+/* footer text, extra box, photo height */
+div.flex-col:has(> main > #home) footer :is(p,a,.text-\[\#94a3b8\]){color:#c9c6ea!important}
+div.flex-col:has(> main > #home) #course .grid{background:transparent!important;border:0!important;box-shadow:none!important}
+div.flex-col:has(> main > #home) #instructor img{height:440px!important}
