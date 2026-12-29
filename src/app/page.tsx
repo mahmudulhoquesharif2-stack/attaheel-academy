@@ -43,6 +43,8 @@ export default function Home() {
   const { currentView, setView } = useNavStore()
   const { t, locale } = useLanguageStore()
   const [authDialog, setAuthDialog] = useState<'login' | 'register' | null>(null)
+  const [hasToken, setHasToken] = useState(false)
+  useEffect(() => setHasToken(!!localStorage.getItem('token')), [])
 
   // Check auth on mount
   useEffect(() => {
@@ -83,7 +85,7 @@ export default function Home() {
   const goToDashboardLabel = locale === 'ar' ? 'الذهاب للوحة التحكم' : locale === 'en' ? 'Go to Dashboard' : 'ড্যাশবোর্ডে যান'
 
   // Loading state
-  if (isLoading) {
+  if (isLoading && hasToken) {
     return <LoadingScreen loadingText={t.common.loading} />
   }
 

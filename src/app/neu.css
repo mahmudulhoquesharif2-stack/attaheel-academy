@@ -53,3 +53,4 @@ div.flex-col:has(> main > #home) .pay-copy{width:100%;min-height:50px;border-rad
 div.flex-col:has(> main > #home) .pay-links{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
 div.flex-col:has(> main > #home) .pay-links a{display:grid;place-items:center;min-height:46px;border-radius:14px;border:1px solid #ffffff33;font-weight:700}
 @media (max-width:767px){div.flex-col:has(> main > #home) .pay-card{grid-template-columns:1fr;padding:20px}}
+.reveal{opacity:1!important;transform:none!important}
