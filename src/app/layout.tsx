@@ -6,6 +6,7 @@ import "./neu-app.css";
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://at-taheel-academy.netlify.app"),
   title: "At Taheel Academy | ইলমুস সরফ কোর্স - Online Arabic Learning Platform",
   description:
     "At Taheel Academy offers online Ilmus Sarf course with live support, structured Arabic grammar lessons, and Zoom classes. Learn Arabic language from Bangladesh with expert instructors.",
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
     title: "At Taheel Academy | ইলমুস সরফ কোর্স",
     description:
       "Online Ilmus Sarf course with live support and structured Arabic grammar lessons. Learn Arabic from Bangladesh.",
-    url: "https://attaheel.com",
+    url: "https://at-taheel-academy.netlify.app",
     siteName: "At Taheel Academy",
     type: "website",
     images: [
@@ -90,17 +91,17 @@ export default function RootLayout({
               "@graph": [
                 {
                   "@type": "Organization",
-                  "@id": "https://attaheel.com/#organization",
+                  "@id": "https://at-taheel-academy.netlify.app/#organization",
                   name: "At Taheel Academy",
                   alternateName: [
                     "At-Taheel Academy",
                     "Taheel Academy",
                     "আত তাহীল একাডেমি",
                   ],
-                  url: "https://attaheel.com",
+                  url: "https://at-taheel-academy.netlify.app",
                   logo: {
                     "@type": "ImageObject",
-                    url: "https://attaheel.com/logo.png",
+                    url: "https://at-taheel-academy.netlify.app/logo.png",
                     width: 1024,
                     height: 1024,
                   },
@@ -110,9 +111,9 @@ export default function RootLayout({
                 },
                 {
                   "@type": "EducationalOrganization",
-                  "@id": "https://attaheel.com/#educational-organization",
+                  "@id": "https://at-taheel-academy.netlify.app/#educational-organization",
                   name: "At Taheel Academy",
-                  url: "https://attaheel.com",
+                  url: "https://at-taheel-academy.netlify.app",
                   description:
                     "Online Arabic Language Learning Academy specializing in Ilmus Sarf (Arabic Grammar) courses.",
                   areaServed: {
@@ -122,12 +123,12 @@ export default function RootLayout({
                 },
                 {
                   "@type": "Course",
-                  "@id": "https://attaheel.com/#course-ilmus-sarf",
+                  "@id": "https://at-taheel-academy.netlify.app/#course-ilmus-sarf",
                   name: "Ilmus Sarf - Arabic Grammar Course",
                   description:
                     "Comprehensive online Ilmus Sarf course with live Zoom classes, structured curriculum, and expert instruction for Bangla-speaking Arabic learners.",
                   provider: {
-                    "@id": "https://attaheel.com/#educational-organization",
+                    "@id": "https://at-taheel-academy.netlify.app/#educational-organization",
                   },
                   courseCode: "SARF-101",
                   educationalLevel: "Beginner to Intermediate",
@@ -139,13 +140,13 @@ export default function RootLayout({
                 },
                 {
                   "@type": "WebSite",
-                  "@id": "https://attaheel.com/#website",
-                  url: "https://attaheel.com",
+                  "@id": "https://at-taheel-academy.netlify.app/#website",
+                  url: "https://at-taheel-academy.netlify.app",
                   name: "At Taheel Academy",
                   description:
                     "Online Arabic Learning Platform - Ilmus Sarf Course",
                   publisher: {
-                    "@id": "https://attaheel.com/#organization",
+                    "@id": "https://at-taheel-academy.netlify.app/#organization",
                   },
                 },
               ],
