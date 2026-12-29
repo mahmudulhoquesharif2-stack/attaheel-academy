@@ -10,6 +10,7 @@ import {
   UserX, Eye, Phone, Mail, BookOpen
 } from 'lucide-react'
 import { SmsMatch } from './sms-match'
+import { Recordings } from '@/components/recordings'
 
 type InstructorTab = 'students' | 'payments' | 'calendar' | 'zoom' | 'announcements' | 'settings'
 
@@ -622,7 +623,7 @@ export function InstructorDashboard() {
       case 'students': return renderStudents()
       case 'payments': return renderPayments()
       case 'calendar': return renderCalendar()
-      case 'zoom': return renderZoom()
+      case 'zoom': return <>{renderZoom()}<Recordings /></>
       case 'announcements': return renderAnnouncements()
       case 'settings': return renderSettings()
       default: return renderStudents()

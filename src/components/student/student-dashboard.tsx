@@ -8,6 +8,7 @@ import { Profile } from './profile'
 import { CourseCards } from './course-cards'
 import { Calendar } from './calendar'
 import { LiveClasses } from './live-classes'
+import { Recordings } from '@/components/recordings'
 import { Announcements } from './announcements'
 import { LearningHistory } from './learning-history'
 import {
@@ -104,7 +105,7 @@ export function StudentDashboard() {
       case 'calendar':
         return <Calendar />
       case 'classes':
-        return <LiveClasses />
+        return <><LiveClasses /><Recordings /></>
       case 'announcements':
         return <Announcements />
       case 'history':

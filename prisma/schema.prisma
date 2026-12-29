@@ -105,3 +105,10 @@ model LearningEvent {
   type        String   @default("class_completed") // "class_completed" | "level_started" | "practice" | "assessment" | "milestone"
   createdAt   DateTime @default(now())
 }
+
+model Recording {
+  id        String   @id @default(cuid())
+  title     String
+  videoId   String
+  createdAt DateTime @default(now())
+}
