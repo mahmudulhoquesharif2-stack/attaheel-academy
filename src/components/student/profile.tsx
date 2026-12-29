@@ -114,11 +114,7 @@ export function Profile() {
             <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#00e6a6]/20 flex items-center justify-center text-[#00e6a6] font-bold text-xl sm:text-2xl">
               {user?.name?.charAt(0) || 'U'}
             </div>
-            {editing && (
-              <button className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-[#00e6a6] text-[#07110d] flex items-center justify-center">
-                <Camera className="w-4 h-4" />
-              </button>
-            )}
+            
           </div>
           <div className="flex-1 min-w-0">
             {editing ? (

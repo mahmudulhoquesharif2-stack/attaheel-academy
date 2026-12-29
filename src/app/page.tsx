@@ -107,7 +107,7 @@ export default function Home() {
     <>
       <div className="min-h-screen flex flex-col">
         <Particles />
-        <Navbar onEnroll={() => (isAuthenticated ? setView('student-dashboard') : setAuthDialog('register'))} />
+        <Navbar onLogin={() => setAuthDialog('login')} onEnroll={() => (isAuthenticated ? setView('student-dashboard') : setAuthDialog('register'))} />
         <main className="flex-1">
           <Hero onEnrollClick={() => (isAuthenticated ? setView('student-dashboard') : setAuthDialog('register'))} />
           <SarfDemo />
@@ -118,40 +118,6 @@ export default function Home() {
         </main>
         <Footer />
       </div>
-
-      {/* Auth FAB - floating plus button */}
-      {!isAuthenticated && (
-        <div className="fixed bottom-6 right-6 z-50 flex flex-col items-center gap-2 max-sm:bottom-4 max-sm:right-4">
-          {/* Plus button → Register */}
-          <button
-            onClick={() => setAuthDialog('register')}
-            className="w-12 h-12 rounded-full flex items-center justify-center transition-all hover:scale-110 active:scale-95 group"
-            style={{
-              background: 'linear-gradient(135deg, #00e6a6, #00c98f)',
-              boxShadow: '0 4px 20px rgba(0, 230, 166, 0.25)',
-            }}
-            title="Register"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 text-[#07110d] group-hover:rotate-90 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M12 5v14M5 12h14" />
-            </svg>
-          </button>
-          {/* Login button → small subtle icon */}
-          <button
-            onClick={() => setAuthDialog('login')}
-            className="w-10 h-10 rounded-full flex items-center justify-center transition-all hover:scale-110 active:scale-95"
-            style={{
-              background: 'rgba(255, 255, 255, 0.08)',
-              border: '1px solid rgba(255, 255, 255, 0.12)',
-            }}
-            title="Login"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 text-[#94a3b8]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
-            </svg>
-          </button>
-        </div>
-      )}
 
       {/* Authenticated user on landing - payment reminder or dashboard button */}
       {isAuthenticated && user && currentView === 'landing' && (

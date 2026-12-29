@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { ScrollReveal } from './scroll-reveal'
 import { useLanguageStore } from '@/lib/i18n'
+import { useAuthStore } from '@/lib/auth-store'
 import type { Locale } from '@/lib/i18n'
 
 const NAV_LINKS_CONFIG = {
@@ -32,7 +33,8 @@ const LANGUAGES: { code: Locale; label: string }[] = [
   { code: 'bn', label: 'BN' },
 ]
 
-export function Navbar({ onEnroll }: { onEnroll?: () => void }) {
+export function Navbar({ onEnroll, onLogin }: { onEnroll?: () => void; onLogin?: () => void }) {
+  const { isAuthenticated } = useAuthStore()
   const [mobileOpen, setMobileOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('course')
   const [scrolled, setScrolled] = useState(false)
@@ -173,6 +175,12 @@ export function Navbar({ onEnroll }: { onEnroll?: () => void }) {
               </button>
             ))}
           </div>
+
+          {!isAuthenticated && (
+            <button type="button" onClick={onLogin} className="shrink-0 ml-auto lg:ml-0 px-3 min-h-[42px] text-sm font-bold">
+              {locale === 'ar' ? 'دخول' : locale === 'en' ? 'Log in' : 'লগইন'}
+            </button>
+          )}
 
           <a
             href="#payment"

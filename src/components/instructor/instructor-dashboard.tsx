@@ -719,13 +719,6 @@ export function InstructorDashboard() {
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <div className="relative">
-              <button onClick={() => setShowNotifications(!showNotifications)}
-                className="relative w-10 h-10 flex items-center justify-center rounded-xl bg-white/[0.06] border border-white/10 text-[#94a3b8] hover:text-white transition-colors min-w-[44px] min-h-[44px]">
-                <Bell className="w-5 h-5" />
-                {unreadCount > 0 && <span className="absolute -top-1 -right-1 w-5 h-5 flex items-center justify-center rounded-full bg-red-500 text-white text-[10px] font-bold">{unreadCount > 9 ? '9+' : unreadCount}</span>}
-              </button>
-            </div>
             <div className="w-10 h-10 rounded-full overflow-hidden border border-[#fbbf24]/30 min-w-[44px] min-h-[44px]">
               <img src="/instructor.jpg" alt="Instructor" className="w-full h-full object-cover" />
             </div>

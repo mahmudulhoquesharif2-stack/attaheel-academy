@@ -43,7 +43,8 @@ function isUpcoming(dateStr: string): boolean {
 }
 
 export function LiveClasses() {
-  const { token } = useAuthStore()
+  const { token, user } = useAuthStore()
+  const unpaid = user?.paymentStatus !== 'approved'
   const { t, locale } = useLanguageStore()
   const [classes, setClasses] = useState<ZoomClass[]>([])
   const [loading, setLoading] = useState(true)
@@ -52,8 +53,8 @@ export function LiveClasses() {
 
   const todayLabel = locale === 'ar' ? 'اليوم' : locale === 'en' ? 'Today' : 'আজ'
   const refreshLabel = locale === 'ar' ? 'تحديث' : locale === 'en' ? 'Refresh' : 'রিফ্রেশ'
-  const noClassesLabel = locale === 'ar' ? 'لا توجد حصص مباشرة' : locale === 'en' ? 'No live classes' : 'কোনো লাইভ ক্লাস নেই'
-  const noClassesSubLabel = locale === 'ar' ? 'ستظهر هنا عند إضافة الحصص' : locale === 'en' ? 'They will appear here when added by instructor' : 'ইন্সট্রাক্টর ক্লাস যোগ করলে এখানে দেখা যাবে'
+  const noClassesLabel = unpaid ? (locale === 'ar' ? 'انضم إلى الدورة لمشاهدة الحصص' : locale === 'en' ? 'Join a course to see live classes' : 'লাইভ ক্লাস দেখতে কোর্সে ভর্তি হন') : locale === 'ar' ? 'لا توجد حصص مباشرة' : locale === 'en' ? 'No live classes' : 'কোনো লাইভ ক্লাস নেই'
+  const noClassesSubLabel = unpaid ? '' : locale === 'ar' ? 'ستظهر هنا عند إضافة الحصص' : locale === 'en' ? 'They will appear here when added by instructor' : 'ইন্সট্রাক্টর ক্লাস যোগ করলে এখানে দেখা যাবে'
   const todayClassesLabel = locale === 'ar' ? 'حصص اليوم' : locale === 'en' ? "Today's Classes" : 'আজকের ক্লাস'
   const upcomingLabel = locale === 'ar' ? 'حصص قادمة' : locale === 'en' ? 'Upcoming Classes' : 'আসন্ন ক্লাস'
   const pastLabel = locale === 'ar' ? 'حصص سابقة' : locale === 'en' ? 'Past Classes' : 'পূর্বের ক্লাস'
