@@ -10,16 +10,16 @@ export default function RefundPage() {
         <section lang="en" dir="ltr">
           <h1 style={{ fontSize: 26, fontWeight: 700 }}>Refund policy</h1>
           <ul style={{ listStyle: 'disc', paddingLeft: 20, marginTop: 12 }}>
-            <li>Cancel before classes start and you get your money back.</li>
-            <li>After classes start, ask within 3 days of the start date to get your money back.</li>
+            <li>Cancel before classes start and you get all your money back.</li>
+            <li>After classes start, ask within 3 days of the start date to get all your money back.</li>
             <li>After those 3 days, fees are not refunded.</li>
           </ul>
         </section>
         <section lang="bn" dir="ltr" style={{ marginTop: 28 }}>
           <h2 style={{ fontSize: 22, fontWeight: 700 }}>টাকা ফেরতের নিয়ম</h2>
           <ul style={{ listStyle: 'disc', paddingLeft: 20, marginTop: 12 }}>
-            <li>ক্লাস শুরুর আগে ভর্তি বাতিল করলে টাকা ফেরত পাবেন।</li>
-            <li>ক্লাস শুরুর পরে ৩ দিনের মধ্যে চাইলে টাকা ফেরত পাবেন।</li>
+            <li>ক্লাস শুরুর আগে ভর্তি বাতিল করলে পুরো টাকা ফেরত পাবেন।</li>
+            <li>ক্লাস শুরুর পরে ৩ দিনের মধ্যে চাইলে পুরো টাকা ফেরত পাবেন।</li>
             <li>৩ দিন পার হলে ফি ফেরত দেওয়া হয় না।</li>
           </ul>
         </section>
