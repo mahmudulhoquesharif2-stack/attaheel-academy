@@ -303,9 +303,7 @@ export function AuthDialogs({ mode, onClose, onSwitch }: AuthDialogsProps) {
 
         {mode === 'login' && (
           <a
-            href={'https://wa.me/8801310787139?text=' + encodeURIComponent('I forgot my password. My email: ' + loginEmail)}
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/reset-password"
             className="block mt-4 text-center text-sm font-bold underline"
           >
             Forgot password? / পাসওয়ার্ড ভুলে গেছেন?

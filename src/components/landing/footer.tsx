@@ -76,7 +76,7 @@ export function Footer() {
           <a href="#payment" className="block text-[#94a3b8] text-[15px] leading-[1.8] font-semibold hover:text-[#38bdf8] transition-colors">
             {t.footer.terms}
           </a>
-          <a href="#payment" className="block text-[#94a3b8] text-[15px] leading-[1.8] font-semibold hover:text-[#38bdf8] transition-colors">
+          <a href="/refund" className="block text-[#94a3b8] text-[15px] leading-[1.8] font-semibold hover:text-[#38bdf8] transition-colors">
             {t.footer.refundPolicy}
           </a>
         </div>

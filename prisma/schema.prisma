@@ -118,3 +118,14 @@ model LoginAttempt {
   count     Int      @default(1)
   startedAt DateTime @default(now())
 }
+
+// Password reset codes sent by email
+model PasswordReset {
+  email       String   @id
+  codeHash    String
+  expiresAt   DateTime
+  attempts    Int      @default(0)
+  sends       Int      @default(1)
+  sentAt      DateTime @default(now())
+  windowStart DateTime @default(now())
+}
