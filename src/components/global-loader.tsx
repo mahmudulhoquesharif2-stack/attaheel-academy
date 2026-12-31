@@ -10,7 +10,7 @@ export function GlobalLoader() {
     const original = window.fetch
     window.fetch = async (input, init) => {
       const url = input instanceof Request ? input.url : String(input)
-      if (!url.includes('/api/') || url.includes('/api/notifications')) return original(input, init)
+      if (!url.includes('/api/') || url.includes('/api/notifications') || url.includes('silent')) return original(input, init)
       const w = (init?.method || 'GET') === 'GET' ? 0 : 1
       setBusy((b) => ({ all: b.all + 1, write: b.write + w }))
       try {

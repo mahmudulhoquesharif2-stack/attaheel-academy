@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useAuthStore } from '@/lib/auth-store'
 import { useLanguageStore } from '@/lib/i18n'
 import { PendingPage } from './pending-page'
@@ -8,7 +8,21 @@ import { PendingPage } from './pending-page'
 type Plan = 'madrasha' | 'general'
 
 export function CourseCards() {
-  const { user } = useAuthStore()
+  const { user, token } = useAuthStore()
+
+  useEffect(() => {
+    if (!token || user?.paymentStatus !== 'pending') return
+    const check = async () => {
+      if (document.hidden) return
+      const res = await fetch('/api/auth/me?silent', { headers: { Authorization: 'Bearer ' + token } })
+      if (!res.ok) return
+      const data = await res.json()
+      if (data.user.paymentStatus !== 'pending') window.location.reload()
+    }
+    check()
+    const id = setInterval(check, 30000)
+    return () => clearInterval(id)
+  }, [token, user?.paymentStatus])
   const { locale } = useLanguageStore()
   const [plan, setPlan] = useState<Plan | null>(null)
   const l = (bn: string, en: string, ar: string) => (locale === 'ar' ? ar : locale === 'en' ? en : bn)
